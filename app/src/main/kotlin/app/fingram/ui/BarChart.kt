@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
@@ -27,9 +28,6 @@ import androidx.compose.ui.unit.dp
 import app.fingram.core.Money
 import app.fingram.core.niceCeiling
 import kotlin.math.ceil
-
-/** Room for the scale on the left. */
-private val gutter = 36.dp
 
 data class Bar(val label: String, val amount: Long, /** Drawn as an outline. */ val unfinished: Boolean)
 
@@ -43,6 +41,7 @@ fun BarChart(
     val ink = MaterialTheme.colorScheme.onSurface
     val mutedInk = MaterialTheme.colorScheme.onSurfaceVariant
     val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val style = numberStyle
     val currentOnSelect by rememberUpdatedState(onSelect)
 
     val top = niceCeiling(bars.maxOf { it.amount })
@@ -50,15 +49,20 @@ fun BarChart(
     val lowest = bars.minOf { it.amount }
     val bottom = if (lowest < 0) -niceCeiling(-lowest) else 0L
 
+    val scale = listOfNotNull(top, top / 2, 0L, bottom.takeIf { it < 0 })
+        .map { it to measurer.measure(Money.compact(it, style), labelStyle, maxLines = 1) }
+    // Room for the scale on the left.
+    val gutter = with(LocalDensity.current) { maxOf(36.dp.toPx(), scale.maxOf { it.second.size.width } + 6.dp.toPx()) }
+
     Canvas(
         modifier
             .fillMaxWidth()
             .height(180.dp)
             .semantics { contentDescription = description }
-            .pointerInput(bars.size) {
+            .pointerInput(bars.size, gutter) {
                 detectTapGestures { tap ->
-                    val slot = (size.width - gutter.toPx()) / bars.size
-                    currentOnSelect(((tap.x - gutter.toPx()) / slot).toInt().coerceIn(bars.indices))
+                    val slot = (size.width - gutter) / bars.size
+                    currentOnSelect(((tap.x - gutter) / slot).toInt().coerceIn(bars.indices))
                 }
             },
     ) {
@@ -69,10 +73,9 @@ fun BarChart(
         val plotBottom = size.height - labelHeight - gap
         fun y(amount: Long) = plotTop + (plotBottom - plotTop) * (top - amount).toFloat() / (top - bottom)
 
-        val start = gutter.toPx()
-        listOfNotNull(top, top / 2, 0L, bottom.takeIf { it < 0 }).forEach { tick ->
+        val start = gutter
+        scale.forEach { (tick, text) ->
             val lineY = y(tick)
-            val text = measurer.measure(Money.compact(tick), labelStyle)
             drawText(text, mutedInk, Offset(0f, lineY - text.size.height / 2))
             drawLine(gridColor, Offset(start, lineY), Offset(size.width, lineY), 1.dp.toPx())
         }

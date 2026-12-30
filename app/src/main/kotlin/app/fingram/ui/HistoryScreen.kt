@@ -76,7 +76,6 @@ import app.fingram.core.EntryFilter
 import app.fingram.core.EntryGroup
 import app.fingram.core.EntrySort
 import app.fingram.core.EntryType
-import app.fingram.core.Money
 import app.fingram.core.Period
 import app.fingram.core.PeriodUnit
 import app.fingram.core.Totals
@@ -275,7 +274,8 @@ private fun PeriodBar(period: Period, today: LocalDate, onShift: (Long) -> Unit,
             Text(
                 periodTitle(period, today),
                 style = MaterialTheme.typography.titleLarge,
-                maxLines = 1,
+                maxLines = 2,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("period"),
             )
         }
@@ -404,7 +404,7 @@ private fun TotalsCard(totals: Totals, currency: Currency) {
             Column {
                 Text(stringResource(R.string.balance), style = MaterialTheme.typography.labelLarge)
                 Text(
-                    Money.format(totals.balance, currency),
+                    money(totals.balance, currency),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.testTag("balance"),
@@ -422,7 +422,7 @@ private fun TotalsCard(totals: Totals, currency: Currency) {
 private fun Amount(label: Int, value: Long, currency: Currency, color: Color, modifier: Modifier) {
     Column(modifier) {
         Text(stringResource(label), style = MaterialTheme.typography.labelMedium)
-        Text(Money.format(value, currency), style = MaterialTheme.typography.titleMedium, color = color)
+        Text(money(value, currency), style = MaterialTheme.typography.titleMedium, color = color)
     }
 }
 
@@ -464,7 +464,7 @@ private fun Breakdown(
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        "${if (income && row.amount > 0) "+" else ""}${Money.format(row.amount, currency)} · ${(row.share * 100).roundToInt()}%",
+                        "${if (income && row.amount > 0) "+" else ""}${money(row.amount, currency)} · ${(row.share * 100).roundToInt()}%",
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (income) incomeColor else Color.Unspecified,
                     )
@@ -494,7 +494,7 @@ private fun GroupHeader(period: Period, group: EntryGroup, today: LocalDate, cur
             modifier = Modifier.weight(1f),
         )
         Text(
-            Money.format(group.totals.balance, currency),
+            money(group.totals.balance, currency),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -514,7 +514,7 @@ private fun EntryRow(
     val details = listOfNotNull(
         stringResource(R.string.refund).takeIf { entry.isRefund },
         fullDate(entry.date).takeIf { showDate },
-        stringResource(R.string.refunded, Money.format(refunded, currency)).takeIf { refunded > 0 },
+        stringResource(R.string.refunded, money(refunded, currency)).takeIf { refunded > 0 },
         entry.note.takeIf { it.isNotEmpty() },
     )
     Row(
@@ -541,7 +541,7 @@ private fun EntryRow(
             }
         }
         Text(
-            (if (moneyIn) "+" else "") + Money.format(entry.balanceMinor, currency),
+            (if (moneyIn) "+" else "") + money(entry.balanceMinor, currency),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Medium,
             color = if (moneyIn) incomeColor else Color.Unspecified,

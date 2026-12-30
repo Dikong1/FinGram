@@ -131,7 +131,7 @@ private object AddRefunds : Migration(1, 2) {
 }
 
 /** Fills in the starting categories when the database is first created. */
-private object SeedCategories : RoomDatabase.Callback() {
+internal object SeedCategories : RoomDatabase.Callback() {
     private val expense = listOf(
         Triple("groceries", "Groceries", "🛒"),
         Triple("eating_out", "Eating out", "🍽️"),
@@ -154,6 +154,12 @@ private object SeedCategories : RoomDatabase.Callback() {
         Triple("refund", "Refund", "↩️"),
         Triple("other_income", "Other", "💰"),
     )
+
+    /**
+     * The stored names by id. They are the same in every language and are translated when shown. A
+     * category with any other name was renamed.
+     */
+    val names: Map<String, String> = (expense + income).associate { it.first to it.second }
 
     override fun onCreate(db: SupportSQLiteDatabase) {
         val rows = expense.map { it to EntryType.EXPENSE } + income.map { it to EntryType.INCOME }

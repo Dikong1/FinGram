@@ -58,7 +58,6 @@ import app.fingram.core.categoryChanges
 import app.fingram.core.chartPeriods
 import app.fingram.core.compare
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 private const val TOP_CHANGES = 6
 
@@ -154,7 +153,7 @@ fun AnalyticsScreen(
                             )
                             Text(
                                 "${stringResource(if (row.type == EntryType.INCOME) R.string.income else R.string.expense)} · " +
-                                    Money.format(row.change.current, currency),
+                                    money(row.change.current, currency),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -218,7 +217,7 @@ private fun TrendCard(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(
-                Money.format(change.current, currency),
+                money(change.current, currency),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.testTag("amount-$type"),
@@ -229,7 +228,7 @@ private fun TrendCard(
                 modifier = Modifier.testTag("change-$type"),
             )
             Text(
-                stringResource(R.string.compared_with, Money.format(change.previous, currency), rangeText(comparison.previous, today)),
+                stringResource(R.string.compared_with, money(change.previous, currency), rangeText(comparison.previous, today)),
                 style = MaterialTheme.typography.bodySmall,
                 color = muted,
             )
@@ -260,7 +259,7 @@ private fun TrendCard(
                             modifier = Modifier.weight(1f),
                         )
                         Column(horizontalAlignment = Alignment.End) {
-                            Text(Money.format(bucket.amount, currency), style = MaterialTheme.typography.bodyMedium)
+                            Text(money(bucket.amount, currency), style = MaterialTheme.typography.bodyMedium)
                             Text(bucket.change.text(currency), style = MaterialTheme.typography.bodySmall, color = muted)
                         }
                     }
@@ -274,8 +273,8 @@ private fun TrendCard(
 @Composable
 private fun Change.text(currency: Currency): String {
     if (delta == 0L) return stringResource(R.string.no_change)
-    val amount = (if (delta > 0) "▲ +" else "▼ ") + Money.format(delta, currency)
-    return amount + (percent?.let { " (${Money.percent(it)})" } ?: "")
+    val amount = (if (delta > 0) "▲ +" else "▼ ") + money(delta, currency)
+    return amount + (percent?.let { " (${Money.percent(it, numberStyle)})" } ?: "")
 }
 
 @Composable
@@ -283,13 +282,13 @@ private fun rangeText(range: ClosedRange<LocalDate>, today: LocalDate): String {
     val (from, to) = range.start to range.endInclusive
     val whole = PeriodUnit.entries.map { Period(it, from) }.find { it.start == from && it.endInclusive == to }
     if (whole != null) return periodTitle(whole, today)
-    val short = DateTimeFormatter.ofPattern("d MMM")
-    return if (from.month == to.month) "${from.dayOfMonth}–${fullDate(to)}" else "${from.format(short)} – ${fullDate(to)}"
+    return if (from.month == to.month) "${from.dayOfMonth}–${fullDate(to)}" else "${from.text("d MMM")} – ${fullDate(to)}"
 }
 
+@Composable
 private fun axisLabel(period: Period): String = when (period.unit) {
     PeriodUnit.DAY -> period.anchor.dayOfMonth.toString()
-    PeriodUnit.MONTH -> period.anchor.format(DateTimeFormatter.ofPattern("LLL")).trimEnd('.').take(3)
+    PeriodUnit.MONTH -> period.anchor.text("LLL").trimEnd('.').take(3)
     PeriodUnit.YEAR -> period.anchor.year.toString()
 }
 

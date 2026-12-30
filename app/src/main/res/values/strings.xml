@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FinGram</string>
+    <string name="app_name" translatable="false">FinGram</string>
 
     <string name="add_income">Add income</string>
     <string name="add_expense">Add expense</string>
@@ -78,6 +78,10 @@
     <string name="amoled">AMOLED black</string>
     <string name="amoled_hint">Pure black background whenever the dark theme is on</string>
 
+    <string name="language">Language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_russian" translatable="false">Русский</string>
+
     <string name="backup">Backup</string>
     <string name="export_backup">Export backup</string>
     <string name="export_backup_hint">Saves all entries and categories to a file</string>
@@ -141,7 +145,7 @@
     <string name="refund_found">Will be saved as a refund of your entry from %1$s.</string>
     <string name="refund_not_found">The refunded entry was not found. Refund it from History and dismiss this, or tap Change to save it as income.</string>
 
-    <string name="analytics">Аналитика</string>
+    <string name="analytics">Analytics</string>
     <string name="all_categories">All categories</string>
     <string name="biggest_changes">Biggest changes by category</string>
     <string name="compared_with">Compared with %2$s: %1$s</string>
@@ -151,4 +155,24 @@
     <string name="show_numbers">Show numbers</string>
     <string name="hide_numbers">Hide numbers</string>
     <string name="chart_description">Chart of %1$s over time. Show numbers lists the same amounts.</string>
+
+    <!-- Must stay equal to the names in Database.kt, which mark a category as not renamed. -->
+    <string name="category_groceries">Groceries</string>
+    <string name="category_eating_out">Eating out</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_home">Home</string>
+    <string name="category_bills">Bills</string>
+    <string name="category_health">Health</string>
+    <string name="category_clothes">Clothes</string>
+    <string name="category_fun">Fun</string>
+    <string name="category_education">Education</string>
+    <string name="category_gifts">Gifts</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_other_expense">Other</string>
+    <string name="category_salary">Salary</string>
+    <string name="category_side_job">Side job</string>
+    <string name="category_gift_income">Gift</string>
+    <string name="category_interest">Interest</string>
+    <string name="category_refund">Refund</string>
+    <string name="category_other_income">Other</string>
 </resources>

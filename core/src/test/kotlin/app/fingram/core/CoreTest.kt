@@ -94,6 +94,9 @@ class CoreTest {
         assertEquals("1\u00A0250\u00A0000\u00A0₸", Money.format(125_000_000, Currency.KZT))
         assertEquals("−$12.05", Money.format(-1205, Currency.USD))
         assertEquals("0\u00A0₸", Money.format(0, Currency.KZT))
+        assertEquals("−1\u00A0250,05\u00A0₸", Money.format(-125_005, Currency.KZT, NumberStyle.RUSSIAN))
+        assertEquals("1,5\u00A0млн", Money.compact(150_000_000, NumberStyle.RUSSIAN))
+        assertEquals("+8,3%", Money.percent(8.33, NumberStyle.RUSSIAN))
         assertEquals(1205L, Money.parse(Money.toInput(1205)))
     }
 }

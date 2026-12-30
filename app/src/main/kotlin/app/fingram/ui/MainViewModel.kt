@@ -28,6 +28,7 @@ import app.fingram.core.buildHistory
 import app.fingram.core.planImport
 import app.fingram.core.review
 import app.fingram.core.toCsv
+import app.fingram.data.AppLanguage
 import app.fingram.data.ThemeSettings
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -80,6 +81,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val currency: StateFlow<Currency> = repository.currency
 
     val theme: StateFlow<ThemeSettings> = repository.theme
+
+    val language: StateFlow<AppLanguage> = repository.language
 
     /** An import that waits for a yes or no. */
     private val _importPlan = MutableStateFlow<ImportPlan?>(null)
@@ -232,6 +235,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setCurrency(currency: Currency) = repository.setCurrency(currency)
 
+    fun setLanguage(language: AppLanguage) = repository.setLanguage(language)
+
     fun setTheme(theme: ThemeSettings) = repository.setTheme(theme)
 
     fun exportBackup(uri: Uri) = export(uri) { BackupFile.write(repository.snapshot()) }
@@ -239,7 +244,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun exportCsv(uri: Uri, labels: CsvLabels) = export(uri) {
         val data = repository.snapshot()
         val decimalComma = DecimalFormatSymbols.getInstance().decimalSeparator == ','
-        toCsv(data.entries, data.categories.associateBy { it.id }, data.currency, labels, decimalComma)
+        toCsv(data.entries, repository.categories.first().associateBy { it.id }, data.currency, labels, decimalComma)
     }
 
     private fun export(uri: Uri, content: suspend () -> String) {

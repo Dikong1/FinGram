@@ -51,7 +51,8 @@ class AnalyticsScreenTest : AppTest() {
         }
         seed(*entries.toTypedArray(), entry("r", 10_000, "groceries", first(0)).copy(refundOf = "g0"))
         waitText("Transport")
-        rule.onNodeWithContentDescription("Аналитика").performClick()
+        rule.onNodeWithContentDescription("Analytics").performClick()
+        waitText("Compared with")
 
         // 80 000 + 20 000 against 60 000 + 21 000.
         waitFor("amount-EXPENSE", "100 000 ₸")

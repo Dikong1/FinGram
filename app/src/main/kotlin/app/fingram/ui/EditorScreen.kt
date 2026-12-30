@@ -88,8 +88,8 @@ fun EditorScreen(
     val amountError = when {
         draft.amount.isBlank() -> null
         amount == null -> stringResource(R.string.amount_error)
-        most != null && amount > most -> stringResource(R.string.refund_too_big, Money.format(most, currency))
-        amount < refunded -> stringResource(R.string.amount_below_refunded, Money.format(refunded, currency))
+        most != null && amount > most -> stringResource(R.string.refund_too_big, money(most, currency))
+        amount < refunded -> stringResource(R.string.amount_below_refunded, money(refunded, currency))
         else -> null
     }
     val finished = draft.toEntry().takeIf { state.loaded && amountError == null }
@@ -149,7 +149,7 @@ fun EditorScreen(
                         listOfNotNull(
                             category?.let { "${it.emoji} ${it.name}" },
                             parent.note.takeIf { it.isNotEmpty() },
-                            Money.format(parent.amountMinor, currency),
+                            money(parent.amountMinor, currency),
                             fullDate(parent.date),
                         ).joinToString(" · "),
                     ),
@@ -159,7 +159,7 @@ fun EditorScreen(
                     FilterChip(
                         selected = amount == most,
                         onClick = { onChange(draft.copy(amount = Money.toInput(most))) },
-                        label = { Text(stringResource(R.string.refund_all, Money.format(most, currency))) },
+                        label = { Text(stringResource(R.string.refund_all, money(most, currency))) },
                     )
                     FilterChip(
                         selected = amount != most,
@@ -292,7 +292,7 @@ private fun RefundRow(entry: Entry, refunded: Long, currency: Currency, unchange
         val text = when {
             !unchanged && left > 0 -> stringResource(R.string.refund_save_first)
             refunded > 0 -> stringResource(
-                R.string.refunded_of, Money.format(refunded, currency), Money.format(entry.amountMinor, currency),
+                R.string.refunded_of, money(refunded, currency), money(entry.amountMinor, currency),
             )
             else -> return@FlowRow
         }

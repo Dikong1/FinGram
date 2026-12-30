@@ -288,6 +288,7 @@ class BackupTest : AppTest() {
 
         viewModel.delete(entry("a", 5_000, "clothes", today)) {}
         rule.waitForIdle()
+        rule.onNodeWithTag("settings").performScrollToNode(hasText("Import backup"))
         viewModel.readBackup(uri)
         waitText("2 new entries will be added")
         rule.onNodeWithText("Import").performClick()
