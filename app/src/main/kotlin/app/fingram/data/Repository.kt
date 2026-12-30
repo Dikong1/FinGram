@@ -1,0 +1,107 @@
+package app.fingram.data
+
+import android.content.Context
+import androidx.core.content.edit
+import app.fingram.core.Backup
+import app.fingram.core.Category
+import app.fingram.core.Currency
+import app.fingram.core.Entry
+import app.fingram.core.EntryType
+import app.fingram.core.ImportPlan
+import app.fingram.core.Period
+import java.time.LocalDate
+import java.util.UUID
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+/** With [amoled], the dark theme uses a pure black background. */
+data class ThemeSettings(val mode: ThemeMode = ThemeMode.SYSTEM, val amoled: Boolean = false)
+
+class Repository(context: Context, private val dao: FinanceDao) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val _currency = MutableStateFlow(
+        Currency.entries.find { it.name == prefs.getString(KEY_CURRENCY, null) } ?: Currency.KZT,
+    )
+    val currency: StateFlow<Currency> = _currency.asStateFlow()
+
+    private val _theme = MutableStateFlow(
+        ThemeSettings(
+            ThemeMode.entries.find { it.name == prefs.getString(KEY_THEME, null) } ?: ThemeMode.SYSTEM,
+            prefs.getBoolean(KEY_AMOLED, false),
+        ),
+    )
+    val theme: StateFlow<ThemeSettings> = _theme.asStateFlow()
+
+    /** How much of each entry has been refunded, by entry id. */
+    val refunded: Flow<Map<String, Long>> =
+        dao.refundedTotals().map { rows -> rows.associate { it.refundOf to it.total } }
+
+    val categories: Flow<List<Category>> = dao.categories().map { rows -> rows.map { it.toModel() } }
+
+    val allEntries: Flow<List<Entry>> = dao.watchEntries().map { rows -> rows.map { it.toModel() } }
+
+    fun entries(period: Period): Flow<List<Entry>> =
+        dao.entriesBetween(period.start.toEpochDay(), period.endInclusive.toEpochDay())
+            .map { rows -> rows.map { it.toModel() } }
+
+    fun setCurrency(value: Currency) {
+        prefs.edit { putString(KEY_CURRENCY, value.name) }
+        _currency.value = value
+    }
+
+    fun setTheme(value: ThemeSettings) {
+        prefs.edit {
+            putString(KEY_THEME, value.mode.name)
+            putBoolean(KEY_AMOLED, value.amoled)
+        }
+        _theme.value = value
+    }
+
+    suspend fun entry(id: String): Entry? = dao.entry(id)?.toModel()
+
+    suspend fun save(entry: Entry) = dao.save(entry.toRow())
+
+    suspend fun restore(entries: List<Entry>) = dao.upsertEntries(entries.map { it.toRow() })
+
+    /** Returns what was deleted: the entry and any refunds of it. */
+    suspend fun deleteEntry(id: String): List<Entry> = dao.deleteWithRefunds(id).map { it.toModel() }
+
+    suspend fun snapshot() = Backup(
+        currency.value,
+        dao.allCategories().map { it.toModel() },
+        dao.allEntries().map { it.toModel() },
+    )
+
+    suspend fun merge(plan: ImportPlan) {
+        dao.merge(plan.categories.map { it.toRow() }, plan.entries.map { it.toRow() })
+        plan.currency?.let(::setCurrency)
+    }
+
+    suspend fun addCategory(name: String, emoji: String, type: EntryType): Category {
+        val category = Category(UUID.randomUUID().toString(), name, emoji, type, dao.nextPosition())
+        save(category)
+        return category
+    }
+
+    suspend fun save(category: Category) = dao.upsert(category.toRow())
+
+    suspend fun archiveCategory(id: String) = dao.archiveCategory(id)
+
+    private companion object {
+        const val KEY_CURRENCY = "currency"
+        const val KEY_THEME = "theme"
+        const val KEY_AMOLED = "amoled"
+    }
+}
+
+private fun CategoryRow.toModel() = Category(id, name, emoji, type, position, archived)
+private fun Category.toRow() = CategoryRow(id, name, emoji, type, position, archived)
+private fun EntryRow.toModel() =
+    Entry(id, type, amountMinor, categoryId, LocalDate.ofEpochDay(epochDay), note, createdAt, refundOf)
+private fun Entry.toRow() =
+    EntryRow(id, type, amountMinor, categoryId, date.toEpochDay(), note, createdAt, refundOf)

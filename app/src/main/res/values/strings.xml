@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FinGram</string>
+
+    <string name="add_income">Add income</string>
+    <string name="add_expense">Add expense</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="ok">OK</string>
+    <string name="clear">Clear</string>
+
+    <string name="expense">Expense</string>
+    <string name="income">Income</string>
+    <string name="expenses">Expenses</string>
+    <string name="balance">Balance</string>
+
+    <string name="day">Day</string>
+    <string name="month">Month</string>
+    <string name="year">Year</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="go_to_today">Go to today</string>
+
+    <string name="settings">Settings</string>
+    <string name="search">Search notes and categories</string>
+    <string name="categories">Categories</string>
+    <string name="categories_selected">Categories: %1$d</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_largest">Largest first</string>
+    <string name="sort_smallest">Smallest first</string>
+    <string name="by_category">By category</string>
+    <string name="empty_period">Nothing here yet. Tap + to add income or − to add an expense.</string>
+    <string name="empty_filtered">No entries match these filters.</string>
+
+    <string name="new_expense">New expense</string>
+    <string name="new_income">New income</string>
+    <string name="edit_entry">Edit entry</string>
+    <string name="amount">Amount</string>
+    <string name="amount_error">Enter an amount above zero, such as 1500 or 99.90</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="note">Note (optional)</string>
+    <string name="pick_date">Pick date</string>
+    <string name="deleted">Deleted</string>
+    <string name="undo">Undo</string>
+
+    <string name="refund">Refund</string>
+    <string name="refund_all">Full: %1$s</string>
+    <string name="refund_part">Partial</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="edit_refund">Edit refund</string>
+    <string name="refund_too_big">At most %1$s can be refunded</string>
+    <string name="amount_below_refunded">%1$s is already refunded, so the amount can\'t be lower</string>
+    <string name="refunded">Refunded %1$s</string>
+    <string name="refunded_of">Refunded %1$s of %2$s</string>
+    <string name="refund_save_first">Save your changes before refunding</string>
+
+    <string name="new_category">New category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="name">Name</string>
+    <string name="emoji">Emoji</string>
+    <string name="remove">Remove</string>
+    <string name="category_remove_hint">Removing a category keeps the entries already recorded in it.</string>
+    <string name="unknown_category">Unknown</string>
+    <string name="currency">Currency</string>
+    <string name="currency_hint">Changes the symbol only. Amounts are not converted.</string>
+
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="amoled">AMOLED black</string>
+    <string name="amoled_hint">Pure black background whenever the dark theme is on</string>
+
+    <string name="backup">Backup</string>
+    <string name="export_backup">Export backup</string>
+    <string name="export_backup_hint">Saves all entries and categories to a file</string>
+    <string name="import_backup">Import backup</string>
+    <string name="import_backup_hint">Adds what is missing from a FinGram backup file</string>
+    <string name="export_csv">Export to spreadsheet</string>
+    <string name="export_csv_hint">A CSV file for Excel or Google Sheets. It can\'t be imported back.</string>
+    <string name="type">Type</string>
+    <string name="note_column">Note</string>
+    <string name="import_title">Import this backup?</string>
+    <plurals name="import_new">
+        <item quantity="one">%1$d new entry will be added.</item>
+        <item quantity="other">%1$d new entries will be added.</item>
+    </plurals>
+    <string name="import_already_here">Already on this phone: %1$d</string>
+    <string name="import_skipped">Can\'t be added: %1$d</string>
+    <string name="import_safe">Nothing on this phone will be deleted.</string>
+    <string name="import_action">Import</string>
+    <string name="import_done">Backup imported</string>
+    <string name="import_nothing">Everything in this file is already on this phone</string>
+    <string name="import_not_backup">This is not a complete FinGram backup file. Nothing was changed.</string>
+    <string name="import_newer">This backup was made by a newer version of FinGram. Update the app first.</string>
+    <string name="export_done">File saved</string>
+    <string name="file_failed">The file couldn\'t be opened or saved. Try another folder.</string>
+
+    <string name="auto_entries">Automatic entries</string>
+    <string name="auto_entries_service">FinGram payments</string>
+    <string name="auto_entries_hint">Finds payments in bank notifications for you to approve</string>
+    <string name="auto_enable">Find payments in notifications</string>
+    <string name="auto_enable_hint">FinGram reads the notifications of the apps chosen below and prepares entries. Nothing is added until you approve it, and nothing leaves your phone.</string>
+    <string name="access_on">Notification access is on</string>
+    <string name="access_needed">Allow notification access</string>
+    <string name="access_step">1. Open the setting and switch on FinGram.</string>
+    <string name="open_access">Open notification access</string>
+    <string name="restricted_step">2. If the switch is grey or Android says \"Restricted setting\", open App info, tap ⋮ in the corner, then \"Allow restricted settings\". After that, do step 1 again.</string>
+    <string name="open_app_info">Open App info</string>
+    <string name="apps_to_read">Apps to read</string>
+    <string name="not_installed">Not found on this phone</string>
+    <string name="add_app">Add another app</string>
+    <string name="add_app_hint">For another bank, or if yours is shown as not found</string>
+    <string name="default_categories">Default categories</string>
+    <string name="default_categories_hint">For new shops and senders. FinGram remembers the category you choose for each one.</string>
+    <string name="pick_category">Choose</string>
+
+    <string name="review_title">Review payments</string>
+    <string name="review_empty">Nothing to review.</string>
+    <plurals name="review_banner">
+        <item quantity="one">%1$d payment to review</item>
+        <item quantity="other">%1$d payments to review</item>
+    </plurals>
+    <string name="approve">Approve</string>
+    <string name="approve_all">Approve all (%1$d)</string>
+    <string name="change">Change</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="dismissed">Dismissed</string>
+    <string name="amount_unknown">Amount?</string>
+    <string name="copy_text">Copy text</string>
+    <string name="not_sure">Not sure what this is. Check it before approving.</string>
+    <string name="other_currency">Paid in another currency. Tap Change to enter the amount.</string>
+    <string name="already_entered">You may have added this one yourself already.</string>
+    <string name="refund_found">Will be saved as a refund of your entry from %1$s.</string>
+    <string name="refund_not_found">The refunded entry was not found. Refund it from History and dismiss this, or tap Change to save it as income.</string>
+
+    <string name="analytics">Аналитика</string>
+    <string name="all_categories">All categories</string>
+    <string name="biggest_changes">Biggest changes by category</string>
+    <string name="compared_with">Compared with %2$s: %1$s</string>
+    <string name="period_unfinished">This period is not over yet, so only the same days are compared.</string>
+    <string name="day_unfinished">Today is not over yet.</string>
+    <string name="no_change">No change</string>
+    <string name="show_numbers">Show numbers</string>
+    <string name="hide_numbers">Hide numbers</string>
+    <string name="chart_description">Chart of %1$s over time. Show numbers lists the same amounts.</string>
+</resources>
