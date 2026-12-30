@@ -41,6 +41,7 @@ import app.fingram.R
 import app.fingram.core.Category
 import app.fingram.core.Currency
 import app.fingram.core.EntryType
+import app.fingram.data.AppLanguage
 import app.fingram.data.ThemeMode
 import app.fingram.data.ThemeSettings
 
@@ -59,6 +60,7 @@ fun SettingsScreen(
 
     val snackbar = remember { SnackbarHostState() }
     val notice by viewModel.notice.collectAsStateWithLifecycle()
+    val language by viewModel.language.collectAsStateWithLifecycle()
     val theme by viewModel.theme.collectAsStateWithLifecycle()
 
     notice?.let { id ->
@@ -100,6 +102,21 @@ fun SettingsScreen(
                 }
             }
             item { ThemeSection(theme, viewModel::setTheme) }
+            item {
+                Column(Modifier.padding(16.dp, 8.dp)) {
+                    Text(stringResource(R.string.language), style = MaterialTheme.typography.titleMedium)
+                    Segmented(
+                        listOf(
+                            AppLanguage.SYSTEM to stringResource(R.string.theme_system),
+                            AppLanguage.ENGLISH to stringResource(R.string.language_english),
+                            AppLanguage.RUSSIAN to stringResource(R.string.language_russian),
+                        ),
+                        language,
+                        viewModel::setLanguage,
+                        Modifier.padding(top = 8.dp),
+                    )
+                }
+            }
             item {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.auto_entries)) },

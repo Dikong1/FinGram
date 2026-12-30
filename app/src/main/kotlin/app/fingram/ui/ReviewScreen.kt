@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -57,11 +56,9 @@ import app.fingram.R
 import app.fingram.core.Category
 import app.fingram.core.Currency
 import app.fingram.core.EntryType
-import app.fingram.core.Money
 import app.fingram.core.ReviewItem
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
 /** Payments that were found in notifications, for the user to approve, change or dismiss. */
@@ -149,6 +146,7 @@ fun ReviewScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReviewCard(
     item: ReviewItem,
@@ -176,7 +174,7 @@ private fun ReviewCard(
                 )
                 Text(
                     pending.amountMinor?.let {
-                        if (moneyIn) "+${Money.format(it, currency)}" else Money.format(-it, currency)
+                        if (moneyIn) "+${money(it, currency)}" else money(-it, currency)
                     } ?: stringResource(R.string.amount_unknown),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -217,12 +215,14 @@ private fun ReviewCard(
                     trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) },
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Goes over two lines when the font is large.
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onDismiss) { Text(stringResource(R.string.dismiss), color = muted) }
-                Spacer(Modifier.weight(1f))
-                TextButton(onChange) { Text(stringResource(R.string.change)) }
-                Button(onApprove, enabled = entry != null, modifier = Modifier.padding(start = 8.dp)) {
-                    Text(stringResource(R.string.approve))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onChange) { Text(stringResource(R.string.change)) }
+                    Button(onApprove, enabled = entry != null, modifier = Modifier.padding(start = 8.dp)) {
+                        Text(stringResource(R.string.approve))
+                    }
                 }
             }
         }
@@ -258,5 +258,6 @@ fun CategoryPicker(categories: List<Category>, selected: String?, onPick: (Strin
     }
 }
 
+@Composable
 private fun dateTime(time: Long): String =
-    Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("d MMM, HH:mm"))
+    Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()).text("d MMM, HH:mm")

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_income">Добавить доход</string>
+    <string name="add_expense">Добавить расход</string>
+    <string name="cancel">Отмена</string>
+    <string name="back">Назад</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="ok">ОК</string>
+    <string name="clear">Очистить</string>
+
+    <string name="expense">Расход</string>
+    <string name="income">Доход</string>
+    <string name="expenses">Расходы</string>
+    <string name="balance">Баланс</string>
+
+    <string name="day">День</string>
+    <string name="month">Месяц</string>
+    <string name="year">Год</string>
+    <string name="today">Сегодня</string>
+    <string name="yesterday">Вчера</string>
+    <string name="previous">Предыдущий период</string>
+    <string name="next">Следующий период</string>
+    <string name="go_to_today">Сегодня</string>
+
+    <string name="settings">Настройки</string>
+    <string name="search">Поиск по заметкам и категориям</string>
+    <string name="categories">Категории</string>
+    <string name="categories_selected">Категории: %1$d</string>
+    <string name="clear_filters">Сбросить фильтры</string>
+    <string name="sort_newest">Сначала новые</string>
+    <string name="sort_oldest">Сначала старые</string>
+    <string name="sort_largest">Сначала крупные</string>
+    <string name="sort_smallest">Сначала мелкие</string>
+    <string name="by_category">По категориям</string>
+    <string name="empty_period">Здесь пока пусто. Нажмите +, чтобы добавить доход, или −, чтобы добавить расход.</string>
+    <string name="empty_filtered">Нет записей, подходящих под фильтры.</string>
+
+    <string name="new_expense">Новый расход</string>
+    <string name="new_income">Новый доход</string>
+    <string name="edit_entry">Изменить запись</string>
+    <string name="amount">Сумма</string>
+    <string name="amount_error">Введите сумму больше нуля, например 1500 или 99,90</string>
+    <string name="category">Категория</string>
+    <string name="date">Дата</string>
+    <string name="note">Заметка (необязательно)</string>
+    <string name="pick_date">Выбрать дату</string>
+    <string name="deleted">Удалено</string>
+    <string name="undo">Отменить</string>
+
+    <string name="refund">Возврат</string>
+    <string name="refund_all">Полный: %1$s</string>
+    <string name="refund_part">Частичный</string>
+    <string name="refund_of">Возврат: %1$s</string>
+    <string name="edit_refund">Изменить возврат</string>
+    <string name="refund_too_big">Можно вернуть не больше %1$s</string>
+    <string name="amount_below_refunded">Уже возвращено %1$s, поэтому сумма не может быть меньше</string>
+    <string name="refunded">Возвращено %1$s</string>
+    <string name="refunded_of">Возвращено %1$s из %2$s</string>
+    <string name="refund_save_first">Сохраните изменения, прежде чем оформлять возврат</string>
+
+    <string name="new_category">Новая категория</string>
+    <string name="edit_category">Изменить категорию</string>
+    <string name="name">Название</string>
+    <string name="emoji">Эмодзи</string>
+    <string name="remove">Убрать</string>
+    <string name="category_remove_hint">Если убрать категорию, уже сделанные в ней записи останутся.</string>
+    <string name="unknown_category">Неизвестная</string>
+    <string name="currency">Валюта</string>
+    <string name="currency_hint">Меняется только символ. Суммы не пересчитываются.</string>
+
+    <string name="theme">Тема</string>
+    <string name="theme_system">Авто</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="amoled">Чёрный фон для AMOLED</string>
+    <string name="amoled_hint">Полностью чёрный фон, когда включена тёмная тема</string>
+
+    <string name="language">Язык</string>
+
+    <string name="backup">Резервная копия</string>
+    <string name="export_backup">Сохранить копию</string>
+    <string name="export_backup_hint">Сохраняет все записи и категории в файл</string>
+    <string name="import_backup">Загрузить копию</string>
+    <string name="import_backup_hint">Добавляет то, чего не хватает, из файла копии FinGram</string>
+    <string name="export_csv">Сохранить как таблицу</string>
+    <string name="export_csv_hint">Файл CSV для Excel или Google Таблиц. Загрузить его обратно нельзя.</string>
+    <string name="type">Тип</string>
+    <string name="note_column">Заметка</string>
+    <string name="import_title">Загрузить эту копию?</string>
+    <string name="import_already_here">Уже есть на этом телефоне: %1$d</string>
+    <string name="import_skipped">Нельзя добавить: %1$d</string>
+    <plurals name="import_new">
+        <item quantity="one">Будет добавлена %1$d новая запись.</item>
+        <item quantity="few">Будут добавлены %1$d новые записи.</item>
+        <item quantity="many">Будет добавлено %1$d новых записей.</item>
+        <item quantity="other">Будет добавлено %1$d новой записи.</item>
+    </plurals>
+    <string name="import_safe">С этого телефона ничего не удалится.</string>
+    <string name="import_action">Загрузить</string>
+    <string name="import_done">Копия загружена</string>
+    <string name="import_nothing">Всё из этого файла уже есть на телефоне</string>
+    <string name="import_not_backup">Это не полная резервная копия FinGram. Ничего не изменено.</string>
+    <string name="import_newer">Эта копия сделана в более новой версии FinGram. Сначала обновите приложение.</string>
+    <string name="export_done">Файл сохранён</string>
+    <string name="file_failed">Не удалось открыть или сохранить файл. Попробуйте другую папку.</string>
+
+    <string name="auto_entries">Автозаписи</string>
+    <string name="auto_entries_service">Платежи FinGram</string>
+    <string name="auto_entries_hint">Находит платежи в уведомлениях банков и предлагает их вам</string>
+    <string name="auto_enable">Искать платежи в уведомлениях</string>
+    <string name="auto_enable_hint">FinGram читает уведомления выбранных ниже приложений и готовит записи. Без вашего подтверждения ничего не добавляется, и данные не покидают телефон.</string>
+    <string name="access_on">Доступ к уведомлениям есть</string>
+    <string name="access_needed">Разрешите доступ к уведомлениям</string>
+    <string name="access_step">1. Откройте настройку и включите FinGram.</string>
+    <string name="open_access">Открыть доступ к уведомлениям</string>
+    <string name="restricted_step">2. Если переключатель серый или Android сообщает, что доступ ограничен, откройте сведения о приложении, нажмите ⋮ в углу, затем «Разрешить доступ к настройкам» (Allow restricted settings). После этого повторите шаг 1.</string>
+    <string name="open_app_info">Открыть сведения о приложении</string>
+    <string name="apps_to_read">Какие приложения читать</string>
+    <string name="not_installed">Не найдено на этом телефоне</string>
+    <string name="add_app">Добавить приложение</string>
+    <string name="add_app_hint">Для другого банка или если ваш показан как не найденный</string>
+    <string name="default_categories">Категории по умолчанию</string>
+    <string name="default_categories_hint">Для новых магазинов и отправителей. FinGram запоминает категорию, которую вы для них выбрали.</string>
+    <string name="pick_category">Выбрать</string>
+
+    <string name="review_title">Проверка платежей</string>
+    <string name="review_empty">Проверять нечего.</string>
+    <plurals name="review_banner">
+        <item quantity="one">%1$d платёж ждёт проверки</item>
+        <item quantity="few">%1$d платежа ждут проверки</item>
+        <item quantity="many">%1$d платежей ждут проверки</item>
+        <item quantity="other">%1$d платежа ждут проверки</item>
+    </plurals>
+    <string name="approve">Добавить</string>
+    <string name="approve_all">Добавить все (%1$d)</string>
+    <string name="change">Изменить</string>
+    <string name="dismiss">Отклонить</string>
+    <string name="dismissed">Отклонено</string>
+    <string name="amount_unknown">Сумма?</string>
+    <string name="copy_text">Скопировать текст</string>
+    <string name="not_sure">Непонятно, что это. Проверьте, прежде чем добавлять.</string>
+    <string name="other_currency">Оплачено в другой валюте. Нажмите «Изменить», чтобы ввести сумму.</string>
+    <string name="already_entered">Возможно, вы уже добавили эту запись сами.</string>
+    <string name="refund_found">Сохранится как возврат по вашей записи от %1$s.</string>
+    <string name="refund_not_found">Исходная запись не найдена. Оформите возврат из истории и отклоните этот платёж или нажмите «Изменить», чтобы сохранить его как доход.</string>
+
+    <string name="analytics">Аналитика</string>
+    <string name="all_categories">Все категории</string>
+    <string name="biggest_changes">Самые большие изменения по категориям</string>
+    <string name="compared_with">Для сравнения: %2$s — %1$s</string>
+    <string name="period_unfinished">Период ещё не закончился, поэтому сравниваются только те же дни.</string>
+    <string name="day_unfinished">Сегодняшний день ещё не закончился.</string>
+    <string name="no_change">Без изменений</string>
+    <string name="show_numbers">Показать числа</string>
+    <string name="hide_numbers">Скрыть числа</string>
+    <string name="chart_description">График по времени: %1$s. Кнопка «Показать числа» открывает те же суммы списком.</string>
+
+    <string name="category_groceries">Продукты</string>
+    <string name="category_eating_out">Кафе и рестораны</string>
+    <string name="category_transport">Транспорт</string>
+    <string name="category_home">Дом</string>
+    <string name="category_bills">Счета и услуги</string>
+    <string name="category_health">Здоровье</string>
+    <string name="category_clothes">Одежда</string>
+    <string name="category_fun">Развлечения</string>
+    <string name="category_education">Образование</string>
+    <string name="category_gifts">Подарки</string>
+    <string name="category_travel">Путешествия</string>
+    <string name="category_other_expense">Другое</string>
+    <string name="category_salary">Зарплата</string>
+    <string name="category_side_job">Подработка</string>
+    <string name="category_gift_income">Подарок</string>
+    <string name="category_interest">Проценты</string>
+    <string name="category_refund">Возврат</string>
+    <string name="category_other_income">Другое</string>
+</resources>
